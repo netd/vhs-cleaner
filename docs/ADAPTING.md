@@ -40,9 +40,9 @@ In `firmware/tape_cleaner/config.h`, unless it says otherwise.
 
 | If this differs | Change | Watch out for |
 |---|---|---|
-| ESP32 board | Pin numbers, and the layout in `electronics/stripboard.py` | Pin rows are 10 holes apart on the board used here, and 9 on some others. Avoid pins used for start-up, USB or memory. Light sensors need pins on ADC1, as ADC2 doesn't work with Wi-Fi |
+| ESP32 board | Pin numbers, and the layout in `electronics/stripboard.py` | Pin rows are 10 holes apart on the board used here, and 9 on some others. **On boards with R8 memory (such as N16R8), GPIO 35, 36 and 37 aren't free,** so the knob has to move to other pins. Avoid pins used for start-up, USB or memory. Light sensors need pins on ADC1, as ADC2 doesn't work with Wi-Fi |
 | A different flash or memory type | Board settings when compiling | If settings don't save, try Flash Mode DIO |
-| TMC2209 board | `R_SENSE` | Read the two small resistors near the chip: **R110 is 0.11 Ω**, R150 is 0.15, R220 is 0.22. If it's wrong, so is every current |
+| TMC2209 board | `R_SENSE` | Read the two small resistors near the chip: **R110 is 0.11 Ω**, R150 is 0.15, R220 is 0.22. If it's wrong, so is every current. Also check which pin is the serial one (PDN_UART): on some boards it's pin 4, as here, and on others it's pin 6 |
 | A different driver chip (A4988, DRV8825, TMC2208) | `motion.cpp` | This firmware sets the current and turns off one reel over the serial wire. **Without that it can't do either.** A TMC2208 can't share the wire, as it has no address |
 | Motor current rating | `WIND_CURRENT_MAX` | The firmware uses RMS and most motors are sold by peak. Divide peak by 1.41: 1.68 A peak is about 1.19 A. Don't go above it, and check the motors' temperature |
 | Steps per turn (0.9° motors) | `STEPS_PER_REV` | 400 steps, not 200. Check that `MAX_STEP_HZ` still allows enough speed |

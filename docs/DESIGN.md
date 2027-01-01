@@ -182,4 +182,5 @@ That works, but it's slow, and **it only suits one direction**. Tested: with the
 
 - **Roller stacks:** the drawings and `preview.png` show a `roller_seat` and 3 washers under each roller. The real machine uses an extra nut and 0 or 1 washer. [ASSEMBLY.md](../ASSEMBLY.md) describes the real one.
 - **The lean of the rear right roller** was set by hand, so it isn't in the drawings.
-- **Driver sense resistors** are assumed to be 0.11 Ω (`R_SENSE`), which is typical. They weren't checked on the boards used. If they're different, every current quoted here is out by the same ratio.
+
+**Motor currents:** the driver boards used are marked R110 (0.11 Ω), which matches `R_SENSE`. With other resistors, every current quoted here would be out by the same ratio.

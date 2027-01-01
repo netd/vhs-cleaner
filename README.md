@@ -83,7 +83,7 @@ The tension arm carries a magnet over an AS5600 angle sensor, so the firmware ca
 ## Hardware
 - 10 × 623ZZ bearings: 8 in the rollers, 2 in the arm pivot.
 - 29 M3 heat-set inserts: legs 4, pads 6, brake pin 1, AS5600 bracket 6, enclosure 12 (lid 4, stripboard 4, buck converter 2, flex clamp 2).
-- M3 socket-head fasteners. The design is sized so these four lengths cover everything (all are in a standard M3 6–30 mm assortment):
+- M3 screws with hex-socket heads. Button heads were used, and the recesses also fit taller cap heads. The design is sized so these four lengths cover everything (all are in a standard M3 6–30 mm assortment):
 
 | Item | Qty needed | Where |
 |---|---|---|
@@ -157,7 +157,7 @@ Vents: slots beside and behind the PSU, and in the lid over the drivers. There a
 | ESP32-S3-DevKitC-1 N8R2 | 1 | Pin rows 10 holes apart. Some versions are 9 |
 | TMC2209 driver board | 2 | With heatsinks |
 | NEMA 17 stepper, 1.68 A, about 40 mm long | 2 | SL42STH40-1684A used here |
-| 24 V power supply | 1 | Open-frame here. An enclosed one is safer |
+| 24 V power supply, 2.5 A (60 W) | 1 | Open-frame here. An enclosed one is safer |
 | LM2596 buck converter | 1 | Set to 5.0 V **before** connecting it |
 | AS5600 board with magnet | 1 | The magnet must be magnetised across its diameter |
 | KY-040 rotary encoder with knob | 1 | |
@@ -170,6 +170,26 @@ Vents: slots beside and behind the PSU, and in the lid over the drivers. There a
 | Stripboard, 24 strips × 41 holes | 1 | |
 | Female and male headers, screw terminal, wire, Cat6 offcut | | |
 | PEC pads | | For wiping photographic film |
+
+### Exact parts used
+
+These are the AliExpress listings the first machine was built from. **Many listings sell several different parts as "colours" or options, so choose the one named here,** not the one that's selected when the page opens.
+
+| Part | Choose | Watch out for |
+|---|---|---|
+| [ESP32-S3 board](https://www.aliexpress.com/item/1005013033169318.html) | **N8R2**, with or without the header soldered | **Not N16R8**, even though that's the one in the main picture. On those, GPIO 35–37 are used by the board's own memory, and this wiring uses them for the knob |
+| [TMC2209 drivers](https://www.aliexpress.com/item/1005005260961560.html) | **TMC2209**, 2 of them | **The page opens with TMC2208 selected.** Neither that nor the ATD5833 will work here. The ones used are marked R110, with pins already soldered |
+| [AS5600 angle sensor](https://www.aliexpress.com/item/1005006349632569.html) | 1 pc | The right kind of magnet came with it, so check that yours includes one. The bracket fits a 23.1 × 23.5 mm board |
+| [KY-040 knob](https://www.aliexpress.com/item/1005008796691020.html) | 1 pc | It has to have a threaded collar, to fix it to the box |
+| [LM2596 converter](https://www.aliexpress.com/item/1005010610821817.html) | 1 pc | Set it to 5.0 V before connecting anything |
+| [GX16 connectors](https://www.aliexpress.com/item/1005005371388027.html) | **Full set, Fixed**: 2 × **4P** and 1 × **8P** | "Male" and "Female" are only half of a pair each. "Docking mobile" joins two cables and won't fit the box |
+| [SFH 309 FA light sensors](https://www.aliexpress.com/item/1005007820789108.html) | Pack of 5 | 2 needed |
+| [5 mm infrared LED](https://www.aliexpress.com/item/1005001469862476.html) | Pack of 20 | 1 needed. 940 nm |
+| [M3 screw kit](https://www.aliexpress.com/item/1005012725156023.html) | Only one option | 710 pieces, button heads. Has enough of every M3 screw, nut and washer listed above |
+
+**24 V power supply:** its AliExpress listing has been taken down. The option used was **100–240 V in, 24 V 2.5 A (60 W) out**. It's an open-frame supply with screw terminals and a perforated metal cover, 110.6 × 77.9 × 36.3 mm. The box is built around that size and its screw holes, so for a different one, change the `psu_...` values in `params.scad`. An enclosed supply with its own plug is safer, and avoids the mains wiring.
+
+Listings change, and sellers swap parts without saying so. **Measure what arrives** before printing anything that holds it, and see [docs/ADAPTING.md](docs/ADAPTING.md) if it's different. These are ordinary links, and nobody earns anything from them.
 
 ## What still needs work
 - **Cassette hold-down:** the shell doesn't sit flat by itself, so it needs a stiff board with a weight in the middle.

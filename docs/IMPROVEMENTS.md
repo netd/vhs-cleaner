@@ -106,7 +106,6 @@ Tape brands differ, so a pass on one doesn't clear the rest. Keep flammable flui
 
 ## 9. Electronics
 - **A circuit board** instead of stripboard would save hours and several ways to go wrong.
-- **Read each driver's sense resistor value** and set `R_SENSE` to match.
 - **Different connectors for the two motors,** so they can't be swapped.
 - **A real emergency stop** that cuts the 24 V, within easy reach.
 - **A bought, enclosed 24 V supply** would avoid mains wiring altogether. This is the best change for anyone not experienced with mains.
