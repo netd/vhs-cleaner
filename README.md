@@ -186,6 +186,8 @@ These are the AliExpress listings the first machine was built from. **Many listi
 | [SFH 309 FA light sensors](https://www.aliexpress.com/item/1005007820789108.html) | Pack of 5 | 2 needed |
 | [5 mm infrared LED](https://www.aliexpress.com/item/1005001469862476.html) | Pack of 20 | 1 needed. 940 nm |
 | [M3 screw kit](https://www.aliexpress.com/item/1005012725156023.html) | Only one option | 710 pieces, button heads. Has enough of every M3 screw, nut and washer listed above |
+| [623ZZ bearings](https://www.aliexpress.com/item/1005008470841462.html) | **623ZZ**, ABEC-7, 10 pcs | The page opens on a different size. 10 is exactly enough, so there are no spares if you damage one pressing it in |
+| [Arm spring](https://www.aliexpress.com/item/1005005376946963.html) | **20 mm long, 0.4 mm wire, 4 mm outside** | The length includes the hooks. This one is slightly too long: the arm rests a little short of its stop, which works. Wire thickness changes the pull a lot, so don't swap it |
 
 **24 V power supply:** its AliExpress listing has been taken down. The option used was **100–240 V in, 24 V 2.5 A (60 W) out**. It's an open-frame supply with screw terminals and a perforated metal cover, 110.6 × 77.9 × 36.3 mm. The box is built around that size and its screw holes, so for a different one, change the `psu_...` values in `params.scad`. An enclosed supply with its own plug is safer, and avoids the mains wiring.
 
