@@ -1,0 +1,10 @@
+# Compiled firmware (holds paths from the computer that built it)
+build/
+
+# Your own Wi-Fi password for the machine
+secrets.h
+
+__pycache__/
+.vscode/
+.DS_Store
+Thumbs.db
