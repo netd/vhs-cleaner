@@ -189,6 +189,11 @@ These are the AliExpress listings the first machine was built from. **Many listi
 | [623ZZ bearings](https://www.aliexpress.com/item/1005008470841462.html) | **623ZZ**, ABEC-7, 10 pcs | The page opens on a different size. 10 is exactly enough, so there are no spares if you damage one pressing it in |
 | [Arm spring](https://www.aliexpress.com/item/1005005376946963.html) | **20 mm long, 0.4 mm wire, 4 mm outside** | The length includes the hooks. This one is slightly too long: the arm rests a little short of its stop, which works. Wire thickness changes the pull a lot, so don't swap it |
 
+**Parts that didn't come from AliExpress:**
+- **Motors:** SL42STH40-1684A, salvaged from an old 3D printer. Most NEMA 17 motors about 40 mm long with a 5 mm D-shaped shaft should suit. Measure yours, and check its current rating ([docs/ADAPTING.md](docs/ADAPTING.md)).
+- **Heat-set inserts:** left over from another project. They're M3, 5 mm long and 4.2 mm across. For another size, change `insert_d` and `insert_h` in `params.scad`.
+- **PEC pads:** bought locally. Try photography shops.
+
 **24 V power supply:** its AliExpress listing has been taken down. The option used was **100–240 V in, 24 V 2.5 A (60 W) out**. It's an open-frame supply with screw terminals and a perforated metal cover, 110.6 × 77.9 × 36.3 mm. The box is built around that size and its screw holes, so for a different one, change the `psu_...` values in `params.scad`. An enclosed supply with its own plug is safer, and avoids the mains wiring.
 
 Listings change, and sellers swap parts without saying so. **Measure what arrives** before printing anything that holds it, and see [docs/ADAPTING.md](docs/ADAPTING.md) if it's different. These are ordinary links, and nobody earns anything from them.
